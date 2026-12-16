@@ -12,9 +12,9 @@ export default function Project({
   description,
   tags,
   imageUrl,
-  liveUrl,
-  githubUrl,
+  links,
 }: ProjectProps) {
+  const isIcon = imageUrl.width === imageUrl.height;
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -32,55 +32,45 @@ export default function Project({
       }}
       className="group mb-3 sm:mb-8 last:mb-0"
     >
-      <section className="bg-white dark:bg-gray-800/40 max-w-[42rem] 
-        border border-black/5 dark:border-white/5 rounded-lg overflow-hidden 
-        sm:pr-8 relative
-        hover:bg-gray-100 dark:hover:bg-gray-700/50 
+      <section className="bg-white dark:bg-gray-800/40 max-w-[42rem]
+        border border-black/5 dark:border-white/5 rounded-lg overflow-hidden
+        relative
+        hover:bg-gray-100 dark:hover:bg-gray-700/50
         transition-colors duration-300
-        sm:group-even:pl-8">
-        {/* Mobile Image - shown above content on mobile */}
-        <div className="sm:hidden w-full px-5 pt-5">
-          <Image
-            src={imageUrl}
-            alt="Project I worked on"
-            quality={95}
-            className="w-full h-auto rounded-lg shadow-xl"
-          />
-        </div>
-        <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-[18rem]">
+        sm:pr-8 sm:group-even:pl-8">
+        <Image
+          src={imageUrl}
+          alt={title}
+          sizes={isIcon ? "(min-width: 640px) 208px, 128px" : "(min-width: 640px) 452px, 100vw"}
+          className={isIcon
+            ? "mx-auto mt-6 w-32 rounded-[22%] shadow-lg sm:absolute sm:top-1/2 sm:right-[9%] sm:mt-0 sm:w-52 sm:-translate-y-1/2 sm:group-even:left-[9%] sm:group-even:right-auto transition-transform group-hover:scale-105"
+            : "mt-5 mx-auto w-[calc(100%-2.5rem)] rounded-lg shadow-xl sm:absolute sm:mt-0 sm:top-8 sm:-right-40 sm:w-[28.25rem] sm:group-even:right-auto sm:group-even:-left-40 sm:transition-all sm:duration-300 sm:group-hover:scale-[1.04] sm:group-hover:-translate-x-3 sm:group-hover:translate-y-3 sm:group-hover:-rotate-2 sm:group-even:group-hover:translate-x-3 sm:group-even:group-hover:rotate-2"}
+        />
+        <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pt-10 flex flex-col h-full sm:pr-2 sm:max-w-[50%] sm:group-even:ml-[18rem]">
           <h3 className="text-2xl font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
           <p className="mt-2 leading-relaxed text-gray-700 dark:text-gray-300">
             {description}
           </p>
-          {(liveUrl || githubUrl) && (
+          {links.length > 0 && (
             <div className="mt-4 mb-2 sm:mb-2 flex flex-wrap gap-3">
-              {liveUrl && (
+              {links.map(({ label, href }) => (
                 <a
-                  href={liveUrl}
+                  key={label}
+                  href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:bg-blue-500 dark:hover:bg-blue-600"
+                  className={`inline-flex items-center rounded-md px-4 py-2 text-sm font-medium text-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${label === "GitHub" ? "bg-gray-900 hover:bg-black dark:bg-gray-700 dark:hover:bg-gray-800" : "bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"}`}
                 >
-                  Demo
+                  {label}
                 </a>
-              )}
-              {githubUrl && (
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 dark:bg-gray-700 dark:hover:bg-gray-800"
-                >
-                  GitHub
-                </a>
-              )}
+              ))}
             </div>
           )}
           <ul className="flex flex-wrap mt-2 gap-2">
             {tags.map((tag, index) => (
               <li
-                className="bg-gray-900 dark:bg-gray-700 px-3 py-1 text-[0.7rem] 
-                  uppercase tracking-wider text-white dark:text-gray-200 
+                className="bg-gray-900 dark:bg-gray-700 px-3 py-1 text-[0.7rem]
+                  uppercase tracking-wider text-white dark:text-gray-200
                   rounded-full shadow-sm hover:shadow-md transition-shadow
                   duration-300"
                 key={index}
@@ -91,26 +81,6 @@ export default function Project({
           </ul>
         </div>
 
-        {/* Desktop Image - absolute positioned for larger screens */}
-        <Image
-          src={imageUrl}
-          alt="Project I worked on"
-          quality={95}
-          className="hidden sm:block absolute top-8 -right-40 w-[28.25rem] 
-            rounded-t-lg shadow-2xl
-            transition-all duration-300
-            group-hover:scale-[1.04]
-            group-hover:-translate-x-3
-            group-hover:translate-y-3
-            group-hover:-rotate-2
-            group-hover:shadow-3xl
-
-            group-even:group-hover:translate-x-3
-            group-even:group-hover:translate-y-3
-            group-even:group-hover:rotate-2
-
-            group-even:right-[initial] group-even:-left-40"
-        />
       </section>
     </motion.div>
   );
