@@ -26,22 +26,16 @@ export default function about() {
           className="rounded-lg bg-gray-100 dark:bg-gray-900 p-6 shadow-lg"
         >
           <p className="mb-6">
-            Hi, I'm <span className="font-medium text-primary">Seif Hisham</span>, 
-            a dedicated software developer with a strong focus on{" "}
-            <span className="font-medium text-primary">backend programming</span> and 
-            a passion for creating efficient, scalable applications. While I specialize 
-            in backend development, I also enjoy designing intuitive frontend interfaces 
-            using tools like{" "}
-            <span className="font-medium text-primary">Figma</span> and crafting sleek, 
-            responsive layouts with{" "}
-            <span className="font-medium text-primary">Tailwind CSS</span>. My commitment 
-            to clean, maintainable code ensures that I deliver robust solutions, while 
-            solving complex technical challenges is what drives my passion for development.
+            At <span className="font-medium text-primary">Develop Network</span>, I take
+            apps from the first API design through release on Google Play and the
+            App Store. I also maintain them after launch. For Ridey, I used Google
+            Maps to help renters find nearby cars and Firebase Cloud Messaging to
+            keep them updated on bookings and trips.
           </p>
           <p className="italic text-gray-700 dark:text-gray-300">
-            When I'm not coding, I'm either exploring new tech trends, contributing to 
-            open-source projects. I'm always eager to learn new technologies and collaborate 
-            with fellow developers on exciting projects.
+            I also build custom web apps and CRM systems for freelance clients.
+            I work with Next.js, Supabase, NestJS and PostgreSQL, and I design
+            apps that people can use in both Arabic and English.
           </p>
         </motion.div>
       </div>

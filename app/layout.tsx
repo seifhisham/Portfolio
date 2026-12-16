@@ -19,8 +19,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Seif Portfolio",
-  description: "Seif Hisham backend developer Portfolio",
+  title: "Seif Hisham | Software Developer",
+  description: "Seif Hisham’s Flutter and full-stack projects, built with Next.js, Supabase, NestJS and PostgreSQL.",
 };
 
 export default function RootLayout({
