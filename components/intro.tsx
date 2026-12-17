@@ -1,95 +1,90 @@
 "use client";
 
-import Image from 'next/image'
-import React from 'react'
-import profilePic from "@/public/profile.jpg"
-import { motion } from 'framer-motion'
-import Link from 'next/link';
-import { BsArrowRight, BsLinkedin } from 'react-icons/bs';
-import { HiDownload } from 'react-icons/hi';
-import { FaGithubSquare } from 'react-icons/fa';
-import { useSectionInView } from '@/lib/hooks';
-import { useActiveSectionContext } from '@/context/active-section-context';
+import Image from "next/image";
+import { useRef, useState } from "react";
+import {
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import { FiArrowDown, FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import Projects from "./projects";
+import portrait from "@/public/portrait.webp";
 
 export default function Intro() {
-  const { ref } = useSectionInView("Home", 0.5);
-  const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
+  const stage = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: stage,
+    offset: ["start start", "center start"],
+  });
+  const x = useMotionValue(0);
+  const tilt = useSpring(x, { stiffness: 100, damping: 20 });
 
   return (
-    <section 
-    ref={ref}
-    id="home" 
-    className='mb-28 max-w-[50rem] text-center sm:bm-0 scroll-mt-10[100rem]'>
-        <div className="flex items-center justify-center">
-            <div className='relative'>
-                <motion.div
-                initial={{opacity:0 ,scale:0}}
-                animate={{opacity:1 ,scale:1}}
-                transition={{
-                    type:"tween",
-                    duration: 0.2,
-                }}>
-                <Image src={profilePic} 
-                alt='Profile'
-                width={150}
-                height={150}
-                quality="95"
-                priority= {true}
-                className='h-24 w-24 rounded-full object-cover border-[0.35rem] border-white shadow-xl'
-                />
-                </motion.div>
-                <motion.span className='absolute bottom-0 right-0 text-3xl'
-                initial={{opacity:0 ,scale:0}}
-                animate={{opacity:1 ,scale:1}}
-                transition={{
-                    type:'spring',
-                    stiffness:125,
-                    delay: 0.1,
-                    duration: 0.7,
-                }}
-                >👋</motion.span>
-            </div>
-        </div>
-        <motion.h1 className='mb-10 mt-4 px-4 text-2xl font-medium !leading-[1.5] sm:text-4xl'
-        initial= {{opacity:0 ,y:100}}
-        animate={{opacity:1 ,y:0}}>
-            <span className='font-bold'>Hi, I’m Seif Hisham.</span> I’m a software developer based in Cairo, Egypt. I build Flutter apps for iOS and Android and the web dashboards and APIs behind them.
-        </motion.h1>
-
-        <motion.div className='flex flex-col sm:flex-row items-center justify-center gap-2 px-4 text-lg font-medium'
-        initial={{ opacity: 0, y: 100}}
-        animate={{ opacity: 1, y: 0}}
-        transition={{
-            delay: 0.1,
-        }}
+    <div
+      ref={stage}
+      className="stage"
+      onPointerMove={(event) => {
+        if (reduced || event.pointerType !== "mouse") return;
+        x.set((event.clientX / window.innerWidth - 0.5) * 14);
+        stage.current?.style.setProperty("--light", event.clientX + "px");
+      }}
+      onPointerLeave={() => x.set(0)}
+    >
+      <section className="hero">
+        <header
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setOpen(false);
+          }}
         >
-            <Link href="#contact"
-            className='group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110
-            hover:bg-gray-950 active:scale-105 transition'
-            onClick={() => {
-                setActiveSection("Contact");
-                setTimeOfLastClick(Date.now());
-              }}
-            >Contact me here <BsArrowRight className='opacity-70 group-hover:translate-x-1 transition' /></Link>
-
-            <a className='group bg-white dark:bg-white/10 text-gray-900 dark:text-white/80 px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110
-             active:scale-105 transition cursor-pointer border border-black/5 dark:border-white/5' 
-             href='/CV.pdf' 
-             download
-            >Download CV <HiDownload className='opacity-60 group-hover:translate-y-1 transition' /></a>
-
-            <a className='bg-white dark:bg-white/10 text-gray-700 dark:text-white/60 p-4 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 dark:hover:text-white/80
-             active:scale-105 transition cursor-pointer border border-black/5 dark:border-white/5'
-             href='https://www.linkedin.com/in/seif-hisham-178792216/' target='_blank'>
-                <BsLinkedin />
-            </a>
-
-            <a className='bg-white dark:bg-white/10 text-gray-700 dark:text-white/60 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 dark:hover:text-white/80
-             active:scale-105 transition cursor-pointer border border-black/5 dark:border-white/5'
-             href='https://github.com/seifhisham' target='_blank'>
-                <FaGithubSquare />
-            </a>
-        </motion.div>
-    </section>
-  )
+          <a className="mark" href="#home" aria-label="Seif Hisham home">
+            SH
+          </a>
+          <button
+            className="menu"
+            aria-label="Navigation"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <FiX /> : <FiMenu />}
+          </button>
+          <nav className={open ? "visible" : ""} onClick={() => setOpen(false)}>
+            <a href="#projects">Work</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+          </nav>
+          <a className="gold" href="#contact" onClick={() => setOpen(false)}>
+            Get in touch <FiArrowUpRight />
+          </a>
+        </header>
+        <Image
+          className="portrait"
+          src={portrait}
+          priority
+          alt="Seif Hisham"
+          sizes="(max-width: 700px) 100vw, 50vw"
+        />
+        <div className="headline">
+          <p className="label">Software developer　/　Cairo, EG</p>
+          <h1>
+            <span>Seif</span>{" "}
+            <span>
+              Hisham<b>.</b>
+            </span>
+          </h1>
+          <p className="tagline">From the first API to the App Store.</p>
+        </div>
+        <a className="scrollLink" href="#projects">
+          <i>
+            <FiArrowDown />
+          </i>
+          Selected work
+        </a>
+      </section>
+      <Projects progress={scrollYProgress} tilt={tilt} />
+    </div>
+  );
 }
