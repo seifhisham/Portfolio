@@ -97,6 +97,7 @@ export const projectsData = [
     description:
       "I built the mobile app, REST API and admin dashboard. Agents can track assigned leads, record call outcomes, schedule follow-ups and manage property viewings and resale inventory.",
     tags: ["Flutter", "REST APIs"],
+    category: "Real estate CRM",
     imageUrl: OctCRMImg,
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wallstreetwsc.oct" },
@@ -108,6 +109,7 @@ export const projectsData = [
     description:
       "I built the app, API and dashboard for photo and location verification at clock-in and clock-out, attendance history and HR requests. I verified missed checkout rules across time zones and overnight shifts with 168 end-to-end tests.",
     tags: ["Flutter", "NestJS", "REST APIs"],
+    category: "Employee attendance",
     imageUrl: HodourImg,
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wsc.hodour" },
@@ -119,6 +121,7 @@ export const projectsData = [
     description:
       "I’m building the app, backend and admin dashboard as the sole developer. Customers can shop as guests, keep their cart when they sign in and save delivery addresses. I wrote 35 regression tests for cart quantities and saved addresses.",
     tags: ["Flutter", "NestJS", "PostgreSQL"],
+    category: "Ordering · In progress",
     imageUrl: LKanteenImg,
     links: [],
   },
@@ -127,6 +130,7 @@ export const projectsData = [
     description:
       "I launched a Flutter app where renters find nearby cars and request bookings. Owners set prices and availability. GPS tracking and push notifications keep both sides updated during trips.",
     tags: ["Flutter", "Google Maps API", "Firebase Cloud Messaging"],
+    category: "Car rentals",
     imageUrl: RideyImg,
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.developnetwork.ridey" },
@@ -139,6 +143,7 @@ export const projectsData = [
     description:
       "I improved how brokers browse units and prices, manage leads and track reservations. I added installment plans specific to each compound and improved broker registration in Arabic and English.",
     tags: ["Flutter", "REST APIs", "Pagination"],
+    category: "Property sales",
     imageUrl: MarketStandardImg,
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.developnetwork.market_standard" },
@@ -150,6 +155,7 @@ export const projectsData = [
     description:
       "I built Arabic and English workflows for students to browse courses, enroll, reserve payments and view scheduled lessons. Students can also download homework and submit answers to question banks.",
     tags: ["Flutter", "Bloc/Cubit", "Dio", "Firebase"],
+    category: "Bilingual learning",
     imageUrl: NajihImg,
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.developnetwork.najih" },
