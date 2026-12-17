@@ -93,12 +93,40 @@ export const experiencesData = [
 
 export const projectsData = [
   {
+    title: "Crown CRM - Real Estate",
+    description:
+      "I built the mobile app, REST API and admin dashboard. Agents can track assigned leads, record call outcomes, schedule follow-ups and manage property viewings and resale inventory.",
+    tags: ["Flutter", "REST APIs"],
+    imageUrl: OctCRMImg,
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wallstreetwsc.oct" },
+      { label: "App Store", href: "https://apps.apple.com/us/app/oct-crm/id6837701466" },
+    ],
+  },
+  {
+    title: "Hodour - Employee Attendance",
+    description:
+      "I built the app, API and dashboard for photo and location verification at clock-in and clock-out, attendance history and HR requests. I verified missed checkout rules across time zones and overnight shifts with 168 end-to-end tests.",
+    tags: ["Flutter", "NestJS", "REST APIs"],
+    imageUrl: HodourImg,
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wsc.hodour" },
+      { label: "App Store", href: "https://apps.apple.com/us/app/hodour/id6829324762" },
+    ],
+  },
+  {
+    title: "L-Kanteen - Mobile Ordering (In Progress)",
+    description:
+      "I’m building the app, backend and admin dashboard as the sole developer. Customers can shop as guests, keep their cart when they sign in and save delivery addresses. I wrote 35 regression tests for cart quantities and saved addresses.",
+    tags: ["Flutter", "NestJS", "PostgreSQL"],
+    imageUrl: LKanteenImg,
+    links: [],
+  },
+  {
     title: "Ridey - Car Rental Marketplace",
     description:
       "I launched a Flutter app where renters find nearby cars and request bookings. Owners set prices and availability. GPS tracking and push notifications keep both sides updated during trips.",
     tags: ["Flutter", "Google Maps API", "Firebase Cloud Messaging"],
-    scene: "ridey",
-    summary: "A car rental marketplace for drivers and owners.",
     imageUrl: RideyImg,
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.developnetwork.ridey" },
@@ -111,8 +139,6 @@ export const projectsData = [
     description:
       "I improved how brokers browse units and prices, manage leads and track reservations. I added installment plans specific to each compound and improved broker registration in Arabic and English.",
     tags: ["Flutter", "REST APIs", "Pagination"],
-    scene: "market",
-    summary: "Property listings, prices and reservations for brokers.",
     imageUrl: MarketStandardImg,
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.developnetwork.market_standard" },
@@ -124,49 +150,11 @@ export const projectsData = [
     description:
       "I built Arabic and English workflows for students to browse courses, enroll, reserve payments and view scheduled lessons. Students can also download homework and submit answers to question banks.",
     tags: ["Flutter", "Bloc/Cubit", "Dio", "Firebase"],
-    scene: "najih",
-    summary: "A bilingual classroom for Arabic and English learners.",
     imageUrl: NajihImg,
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.developnetwork.najih" },
       { label: "App Store", href: "https://apps.apple.com/us/app/id6754694259" },
     ],
-  },
-  {
-    title: "Crown CRM - Real Estate",
-    description:
-      "I built the mobile app, REST API and admin dashboard. Agents can track assigned leads, record call outcomes, schedule follow-ups and manage property viewings and resale inventory.",
-    tags: ["Flutter", "REST APIs"],
-    scene: "crown",
-    summary: "From the first call to the property viewing.",
-    imageUrl: OctCRMImg,
-    links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wallstreetwsc.oct" },
-      { label: "App Store", href: "https://apps.apple.com/us/app/oct-crm/id6837701466" },
-    ],
-  },
-  {
-    title: "Hodour - Employee Attendance",
-    description:
-      "I built the app, API and dashboard for photo and location verification at clock-in and clock-out, attendance history and HR requests. I verified missed checkout rules across time zones and overnight shifts with 168 end-to-end tests.",
-    tags: ["Flutter", "NestJS", "REST APIs"],
-    scene: "hodour",
-    summary: "Attendance and HR requests across shifts and time zones.",
-    imageUrl: HodourImg,
-    links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wsc.hodour" },
-      { label: "App Store", href: "https://apps.apple.com/us/app/hodour/id6829324762" },
-    ],
-  },
-  {
-    title: "L-Kanteen - Mobile Ordering (In Progress)",
-    description:
-      "I’m building the app, backend and admin dashboard as the sole developer. Customers can shop as guests, keep their cart when they sign in and save delivery addresses. I wrote 35 regression tests for cart quantities and saved addresses.",
-    tags: ["Flutter", "NestJS", "PostgreSQL"],
-    scene: "kanteen",
-    summary: "Mobile snack ordering, currently in development.",
-    imageUrl: LKanteenImg,
-    links: [],
   },
   {
     title: "GESTIFY - Laptop Control",
